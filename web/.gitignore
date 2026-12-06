@@ -1,3 +1,6 @@
-node_modules
-dist
+# Regras completas no .gitignore da raiz; reforço local do front
+node_modules/
+dist/
 .env
+.env.*
+!.env.example
