@@ -1,0 +1,6 @@
+# Configuração mínima para o Supabase CLI (deploy da função pública de assinatura).
+project_id = "wydfsplvsxzixnywrmiv"
+
+[functions.assinatura]
+# Página pública: a cliente não tem login. A autorização é o token do link (validado dentro da função).
+verify_jwt = false
