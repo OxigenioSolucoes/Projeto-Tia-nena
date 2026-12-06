@@ -41,13 +41,14 @@ supabase secrets set GMAIL_USER=conta@gmail.com GMAIL_APP_PASSWORD=<senha de app
 
 - Envio por Gmail SMTP porta 465 (as portas 25 e 587 são bloqueadas nas Edge Functions).
 - A senha de app exige verificação em duas etapas na conta Google.
+- Para rodar a função localmente: copie `supabase/functions/.env.example` para `supabase/functions/.env` (ignorado pelo git).
 - **Sem os dois secrets a função roda em modo simulado**: o código de 6 dígitos sai só no log da função (Edge Functions → assinatura → Logs). Use isso apenas para teste.
 
 ## 4. Front
 
 ```bash
 cd web
-cp .env.example .env   # preencha VITE_SUPABASE_URL e VITE_SUPABASE_PUBLISHABLE_KEY
+cp .env.example .env   # já vem com a URL e a chave publicável (valores públicos)
 npm install
 npm run dev            # desenvolvimento
 npm test               # testes (vitest)
