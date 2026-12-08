@@ -40,6 +40,7 @@ function Painel({ rota }) {
   const [sessao, setSessao] = useState(undefined);
   const [dona, setDona] = useState(undefined);
   const [chave, setChave] = useState(0);
+  const [erroAcesso, setErroAcesso] = useState(null);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => setSessao(data.session));
@@ -47,13 +48,27 @@ function Painel({ rota }) {
     return () => data.subscription.unsubscribe();
   }, []);
   useEffect(() => {
+    setErroAcesso(null);
     if (!sessao) { setDona(undefined); return; }
     supabase.from('app_owner').select('user_id').eq('user_id', sessao.user.id).maybeSingle()
-      .then(({ data }) => setDona(!!data));
-  }, [sessao]);
+      .then(({ data, error }) => {
+        if (error) setErroAcesso(error.message);
+        else setDona(!!data);
+      });
+  }, [sessao, chave]);
 
   if (sessao === undefined) return <Carregando />;
   if (!sessao) return <Login />;
+  if (erroAcesso) {
+    return (
+      <div className="login"><div className="cartao">
+        <h1 className="titulo">Não foi possível conferir o acesso</h1>
+        <p className="subtitulo">Tente de novo. Se continuar, envie esta mensagem ao Robson: {erroAcesso}</p>
+        <button className="btn" type="button" onClick={() => setChave((c) => c + 1)}>Tentar de novo</button>{' '}
+        <button className="btn" type="button" onClick={() => supabase.auth.signOut()}>Sair</button>
+      </div></div>
+    );
+  }
   if (dona === undefined) return <Carregando texto="Conferindo acesso…" />;
   if (!dona) {
     return (
