@@ -1,4 +1,4 @@
-# ---- Segredos e variáveis de ambiente (nunca versionar) ----
+# ---- Segredos e variÃ¡veis de ambiente (nunca versionar) ----
 .env
 .env.*
 *.env
@@ -38,8 +38,11 @@ supabase/functions/**/.env
 Thumbs.db
 desktop.ini
 
-# ---- Logs e temporários ----
+# ---- Logs e temporÃ¡rios ----
 logs/
 *.log
 tmp/
 .cache/
+
+# ---- Netlify ----
+.netlify/
